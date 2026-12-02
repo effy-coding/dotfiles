@@ -30,11 +30,11 @@ shell-integration = zsh
 # ------------------------------------------------------------------------------
 # Mouse / links
 # ------------------------------------------------------------------------------
-# Disable link opening so URLs can be selected for copying.
+# Detect URLs so double-click selection can recognize the full address.
 # Leave mouse reporting on (the default) so TUI apps like Claude Code get
 # trackpad scroll. Toggle it off with super+shift+m if a tmux session ever
 # needs to steal clicks for its own mouse handling.
-link-url = false
+link-url = true
 link-osc8 = false
 selection-word-chars = " \t'\"│`|;,()[]{}<>$"
 copy-on-select = clipboard
