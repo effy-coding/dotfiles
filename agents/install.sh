@@ -1,5 +1,5 @@
 #!/bin/bash
-# Claude Code / Codex 기본 세팅. 지침·설정 템플릿·openv만 다룬다.
+# Claude Code / Codex / OpenCode 기본 세팅. 지침·설정 템플릿·openv만 다룬다.
 # 세션·메모리·프로젝트별 설정·인증 정보는 머신 로컬에 두고 건드리지 않는다.
 set -euo pipefail
 
@@ -20,7 +20,7 @@ link() {
     echo "    $target -> $source"
 }
 
-mkdir -p "$HOME/.claude" "$HOME/.codex" "$HOME/.local/bin"
+mkdir -p "$HOME/.claude" "$HOME/.codex" "${XDG_CONFIG_HOME:-$HOME/.config}/opencode" "$HOME/.local/bin"
 
 # Claude Code CLI
 if ! command -v claude >/dev/null 2>&1 && [[ ! -x "$HOME/.local/bin/claude" ]]; then
@@ -28,9 +28,10 @@ if ! command -v claude >/dev/null 2>&1 && [[ ! -x "$HOME/.local/bin/claude" ]]; 
     curl -fsSL https://claude.ai/install.sh | bash
 fi
 
-# 전역 지침: Claude와 Codex가 같은 파일을 읽는다
+# 전역 지침: Claude, Codex, OpenCode가 같은 파일을 읽는다
 link "$AGENTS_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 link "$HOME/.claude/CLAUDE.md" "$HOME/.codex/AGENTS.md"
+link "$AGENTS_DIR/claude/CLAUDE.md" "${XDG_CONFIG_HOME:-$HOME/.config}/opencode/AGENTS.md"
 link "$AGENTS_DIR/claude/statusline.py" "$HOME/.claude/statusline.py"
 link "$DOTFILES_DIR/scripts/openv" "$HOME/.local/bin/openv"
 
