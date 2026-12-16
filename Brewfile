@@ -52,6 +52,7 @@ brew "openjdk@17"
 cask "orbstack"
 
 # Font
+cask "font-d2coding-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
 
 # Apps

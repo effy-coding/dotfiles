@@ -93,6 +93,7 @@ create_symlink "$DOTFILES_DIR/ghostty/config" "$HOME/.config/ghostty/config"
 
 # rex
 create_symlink "$DOTFILES_DIR/rex/init.lua" "$HOME/.config/rex/init.lua"
+bash "$DOTFILES_DIR/rex/appearance.sh"
 
 # starship
 create_symlink "$DOTFILES_DIR/starship/starship.toml" "$HOME/.config/starship.toml"
